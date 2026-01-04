@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الطقس المتكامل | مشروع</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0369a1;
+            --secondary-color: #0ea5e9;
+            --accent-color: #38bdf8;
+            --light-color: #f0f9ff;
+            --card-bg: #ffffff;
+            --sunny: #f59e0b;
+            --cloudy: #94a3b8;
+            --rainy: #60a5fa;
+            --stormy: #7c3aed;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* هيدر المشروع */
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .project-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* تطبيق الطقس */
+        .weather-app {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 992px) {
+            .weather-app {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* لوحة البحث والمدن المفضلة */
+        .weather-sidebar {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        
+        .search-container {
+            margin-bottom: 30px;
+        }
+        
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px 0 0 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--secondary-color);
+        }
+        
+        .search-box button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .current-location {
+            background-color: var(--light-color);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .current-location:hover {
+            background-color: #dbeafe;
+        }
+        
+        /* المدن المفضلة */
+        .favorites {
+            margin-top: 30px;
+        }
+        
+        .favorites h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .favorite-cities {
+            list-style: none;
+        }
+        
+        .favorite-city {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background-color: #f8fafc;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .favorite-city:hover {
+            background-color: #e0f2fe;
+            transform: translateX(-5px);
+        }
+        
+        .favorite-city.active {
+            background-color: #dbeafe;
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .city-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .city-temp {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* لوحة الطقس الرئيسية */
+        .weather-main {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .current-city h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .current-date {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .units-toggle {
+            display: flex;
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 5px;
+        }
+        
+        .unit-btn {
+            padding: 8px 20px;
+            border: none;
+            background: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .unit-btn.active {
+            background-color: white;
+            color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* الطقس الحالي */
+        .current-weather {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            border-radius: 20px;
+        }
+        
+        .weather-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--sunny);
+        }
+        
+        .current-temp {
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .weather-desc {
+            font-size: 1.5rem;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .weather-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .detail-item i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .detail-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .detail-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* توقعات الأيام القادمة */
+        .forecast-section {
+            margin-top: 40px;
+        }
+        
+        .forecast-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .forecast-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .forecast-day {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .forecast-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .forecast-day.active {
+            background-color: #dbeafe;
+        }
+        
+        .day-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .day-date {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .day-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--sunny);
+        }
+        
+        .day-temp {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .temp-max {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .temp-min {
+            color: #64748b;
+        }
+        
+        /* الخرائط والرسوم البيانية */
+        .weather-maps {
+            margin-top: 40px;
+        }
+        
+        .maps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .map-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .map-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .map-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* زر الرجوع */
+        .back-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .project-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* تأثيرات الطقس */
+        .weather-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 100px;
+            height: 100px;
+            background-color: var(--sunny);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.5);
+            animation: pulse 3s infinite alternate;
+        }
+        
+        .cloud {
+            position: absolute;
+            background-color: white;
+            border-radius: 50px;
+            animation: float 20s infinite linear;
+        }
+        
+        .cloud:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            width: 120px;
+            height: 40px;
+            animation-delay: 0s;
+        }
+        
+        .cloud:nth-child(2) {
+            top: 25%;
+            right: 15%;
+            width: 80px;
+            height: 30px;
+            animation-delay: 5s;
+        }
+        
+        .cloud:nth-child(3) {
+            top: 40%;
+            left: 20%;
+            width: 100px;
+            height: 35px;
+            animation-delay: 10s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100vw); }
+        }
+        
+        /* رسائل التنبيه */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert.info {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border-right: 4px solid #3b82f6;
+        }
+        
+        .alert.warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border-right: 4px solid #f59e0b;
+        }
+        
+        .alert i {
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات خلفية الطقس -->
+    <div class="weather-background">
+        <div class="sun"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+    
+    <!-- هيدر المشروع -->
+    <div class="project-header">
+        <div class="container">
+            <h1>تطبيق الطقس المتكامل</h1>
+            <p>تطبيق ويب تفاعلي لعرض حالة الطقس مع توقعات مفصلة وخرائط بيانية</p>
+            <a href="index.html" class="back-btn">العودة إلى البورتفوليو</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- تطبيق الطقس -->
+        <div class="weather-app">
+            <!-- الشريط الجانبي -->
+            <div class="weather-sidebar">
+                <!-- بحث -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="citySearch" placeholder="ابحث عن مدينة...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <button class="current-location" id="locationBtn">
+                        <i class="fas fa-location-arrow"></i> استخدام موقعي الحالي
+                    </button>
+                </div>
+                
+                <!-- المدن المفضلة -->
+                <div class="favorites">
+                    <h3>المدن المفضلة</h3>
+                    <ul class="favorite-cities" id="favoritesList">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </ul>
+                </div>
+                
+                <!-- رسائل التنبيه -->
+                <div class="alert info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>البيانات المعروضة هي بيانات تجريبية لأغراض العرض</div>
+                </div>
+            </div>
+            
+            <!-- المحتوى الرئيسي -->
+            <div class="weather-main">
+                <!-- رأس الطقس -->
+                <div class="weather-header">
+                    <div class="current-city">
+                        <h2 id="currentCity">الرياض</h2>
+                        <div class="current-date" id="currentDate">السبت، 15 مارس 2024</div>
+                    </div>
+                    
+                    <div class="units-toggle">
+                        <button class="unit-btn active" data-unit="c">°C</button>
+                        <button class="unit-btn" data-unit="f">°F</button>
+                    </div>
+                </div>
+                
+                <!-- الطقس الحالي -->
+                <div class="current-weather">
+                    <div class="weather-icon" id="weatherIcon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="current-temp" id="currentTemp">28°</div>
+                    <div class="weather-desc" id="weatherDesc">مشمس</div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-value" id="windSpeed">12 كم/س</div>
+                            <div class="detail-label">سرعة الرياح</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <div class="detail-value" id="humidity">42%</div>
+                            <div class="detail-label">الرطوبة</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-compress-alt"></i>
+                            <div class="detail-value" id="pressure">1013 هبا</div>
+                            <div class="detail-label">الضغط</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <i class="fas fa-eye"></i>
+                            <div class="detail-value" id="visibility">10 كم</div>
+                            <div class="detail-label">الرؤية</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- توقعات الأيام القادمة -->
+                <div class="forecast-section">
+                    <h3>توقعات الـ5 أيام القادمة</h3>
+                    <div class="forecast-days" id="forecastDays">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- خرائط الطقس -->
+                <div class="weather-maps">
+                    <h3>خرائط الطقس</h3>
+                    <div class="maps-container">
+                        <div class="map-card">
+                            <h4>خريطة درجة الحرارة</h4>
+                            <div class="map-placeholder">
+                                خريطة درجة الحرارة التفاعلية
+                            </div>
+                        </div>
+                        
+                        <div class="map-card">
+                            <h4>خريطة هطول الأمطار</h4>
+                            <div class="map-placeholder">
+                                خريطة هطول الأمطار التفاعلية
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- معلومات المشروع -->
+        <div class="project-footer">
+            <h3>معلومات المشروع</h3>
+            <p>تم تطوير هذا التطبيق باستخدام HTML5, CSS3, وJavaScript. يحتوي على:</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 20px 0;">
+                <div style="background: #e0f2fe; padding: 10px 20px; border-radius: 20px;">بحث عن المدن</div>
+                <div style="background: #f0f9ff; padding: 10px 20px; border-radius: 20px;">توقعات الطقس</div>
+                <div style="background: #e0f2fe; padding: 10px 20px; border-radius: 20px;">خرائط تفاعلية</div>
+                <div style="background: #f0f9ff; padding: 10px 20px; border-radius: 20px;">المدن المفضلة</div>
+            </div>
+            <a href="index.html" class="back-btn">العودة إلى البورتفوليو</a>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المدن المفضلة
+        const favoriteCities = [
+            { id: 1, name: "الرياض", temp: 28, condition: "مشمس", icon: "fa-sun" },
+            { id: 2, name: "جدة", temp: 32, condition: "مشمس", icon: "fa-sun" },
+            { id: 3, name: "الدمام", temp: 30, condition: "غائم جزئياً", icon: "fa-cloud-sun" },
+            { id: 4, name: "مكة المكرمة", temp: 31, condition: "مشمس", icon: "fa-sun" },
+            { id: 5, name: "المدينة المنورة", temp: 29, condition: "صافي", icon: "fa-sun" }
+        ];
+        
+        // بيانات توقعات الطقس
+        const forecastData = [
+            { day: "الأحد", date: "16 مارس", icon: "fa-sun", maxTemp: 30, minTemp: 20, condition: "مشمس" },
+            { day: "الإثنين", date: "17 مارس", icon: "fa-cloud-sun", maxTemp: 28, minTemp: 19, condition: "غائم جزئياً" },
+            { day: "الثلاثاء", date: "18 مارس", icon: "fa-cloud", maxTemp: 26, minTemp: 18, condition: "غائم" },
+            { day: "الأربعاء", date: "19 مارس", icon: "fa-cloud-rain", maxTemp: 24, minTemp: 17, condition: "ممطر" },
+            { day: "الخميس", date: "20 مارس", icon: "fa-sun", maxTemp: 27, minTemp: 19, condition: "مشمس" }
+        ];
+        
+        // المدن المتاحة للبحث
+        const availableCities = [
+            "الرياض", "جدة", "الدمام", "مكة المكرمة", "المدينة المنورة", 
+            "الطائف", "الخبر", "أبها", "تبوك", "حائل", "بريدة", "ينبع"
+        ];
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين التاريخ الحالي
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('ar-SA', options);
+            
+            // تحميل المدن المفضلة
+            loadFavoriteCities();
+            
+            // تحميل توقعات الطقس
+            loadForecast();
+            
+            // إعداد أحداث البحث
+            setupSearch();
+            
+            // إعداد تبديل الوحدات
+            setupUnitToggle();
+            
+            // زر الموقع الحالي
+            document.getElementById('locationBtn').addEventListener('click', function() {
+                simulateLocation();
+            });
+            
+            // زر البحث
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                searchCity();
+            });
+            
+            // البحث بالضغط على Enter
+            document.getElementById('citySearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchCity();
+                }
+            });
+        });
+        
+        // تحميل المدن المفضلة
+        function loadFavoriteCities() {
+            const favoritesList = document.getElementById('favoritesList');
+            favoritesList.innerHTML = '';
+            
+            favoriteCities.forEach(city => {
+                const li = document.createElement('li');
+                li.className = 'favorite-city';
+                li.innerHTML = `
+                    <div class="city-info">
+                        <h4>${city.name}</h4>
+                        <div>${city.condition}</div>
+                    </div>
+                    <div class="city-temp">${city.temp}°</div>
+                `;
+                
+                li.addEventListener('click', function() {
+                    // إزالة النشط من جميع المدن
+                    document.querySelectorAll('.favorite-city').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // إضافة النشط للمدينة المحددة
+                    this.classList.add('active');
+                    
+                    // تحديث الطقس للمدينة المحددة
+                    updateWeather(city);
+                });
+                
+                favoritesList.appendChild(li);
+            });
+            
+            // تفعيل المدينة الأولى
+            if (favoritesList.firstChild) {
+                favoritesList.firstChild.classList.add('active');
+                updateWeather(favoriteCities[0]);
+            }
+        }
+        
+        // تحميل توقعات الطقس
+        function loadForecast() {
+            const forecastDays = document.getElementById('forecastDays');
+            forecastDays.innerHTML = '';
+            
+            forecastData.forEach((day, index) => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'forecast-day';
+                if (index === 0) dayElement.classList.add('active');
+                
+                dayElement.innerHTML = `
+                    <div class="day-name">${day.day}</div>
+                    <div class="day-date">${day.date}</div>
+                    <div class="day-icon"><i class="fas ${day.icon}"></i></div>
+                    <div>${day.condition}</div>
+                    <div class="day-temp">
+                        <span class="temp-max">${day.maxTemp}°</span>
+                        <span class="temp-min">${day.minTemp}°</span>
+                    </div>
+                `;
+                
+                forecastDays.appendChild(dayElement);
+            });
+        }
+        
+        // تحديث بيانات الطقس
+        function updateWeather(city) {
+            document.getElementById('currentCity').textContent = city.name;
+            document.getElementById('currentTemp').textContent = city.temp + '°';
+            document.getElementById('weatherDesc').textContent = city.condition;
+            
+            // تغيير الأيقونة بناءً على حالة الطقس
+            const weatherIcon = document.getElementById('weatherIcon');
+            weatherIcon.innerHTML = `<i class="fas ${city.icon}"></i>`;
+            
+            // تغيير اللون بناءً على حالة الطقس
+            let iconColor = 'var(--sunny)';
+            if (city.condition.includes('غائم')) iconColor = 'var(--cloudy)';
+            if (city.condition.includes('ممطر')) iconColor = 'var(--rainy)';
+            weatherIcon.style.color = iconColor;
+            
+            // توليد بيانات عشوائية للتفاصيل
+            document.getElementById('windSpeed').textContent = Math.floor(Math.random() * 20 + 5) + ' كم/س';
+            document.getElementById('humidity').textContent = Math.floor(Math.random() * 30 + 30) + '%';
+            document.getElementById('pressure').textContent = Math.floor(Math.random() * 20 + 1000) + ' هبا';
+            document.getElementById('visibility').textContent = Math.floor(Math.random() * 5 + 8) + ' كم';
+            
+            // تحديث توقعات الطقس للمدينة الجديدة
+            updateForecastForCity(city.name);
+        }
+        
+        // تحديث التوقعات للمدينة
+        function updateForecastForCity(cityName) {
+            // توليد توقعات عشوائية للمدينة الجديدة
+            const newForecast = forecastData.map(day => ({
+                ...day,
+                maxTemp: Math.floor(Math.random() * 8 + 22),
+                minTemp: Math.floor(Math.random() * 8 + 15)
+            }));
+            
+            const forecastDays = document.getElementById('forecastDays');
+            forecastDays.innerHTML = '';
+            
+            newForecast.forEach((day, index) => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'forecast-day';
+                if (index === 0) dayElement.classList.add('active');
+                
+                dayElement.innerHTML = `
+                    <div class="day-name">${day.day}</div>
+                    <div class="day-date">${day.date}</div>
+                    <div class="day-icon"><i class="fas ${day.icon}"></i></div>
+                    <div>${day.condition}</div>
+                    <div class="day-temp">
+                        <span class="temp-max">${day.maxTemp}°</span>
+                        <span class="temp-min">${day.minTemp}°</span>
+                    </div>
+                `;
+                
+                forecastDays.appendChild(dayElement);
+            });
+        }
+        
+        // إعداد البحث
+        function setupSearch() {
+            // إضافة وظيفة الاقتراح التلقائي
+            const searchInput = document.getElementById('citySearch');
+            searchInput.addEventListener('input', function() {
+                const value = this.value.toLowerCase();
+                if (value.length < 2) return;
+                
+                // يمكن إضافة اقتراحات هنا
+            });
+        }
+        
+        // البحث عن مدينة
+        function searchCity() {
+            const searchInput = document.getElementById('citySearch');
+            const cityName = searchInput.value.trim();
+            
+            if (!cityName) {
+                alert('يرجى إدخال اسم مدينة');
+                return;
+            }
+            
+            // التحقق إذا كانت المدينة موجودة
+            const foundCity = availableCities.find(city => 
+                city.toLowerCase() === cityName.toLowerCase()
+            );
+            
+            if (foundCity) {
+                // إنشاء بيانات مدينة جديدة
+                const newCity = {
+                    id: Date.now(),
+                    name: foundCity,
+                    temp: Math.floor(Math.random() * 10 + 25),
+                    condition: getRandomCondition(),
+                    icon: getRandomIcon()
+                };
+                
+                // تحديث الطقس للمدينة الجديدة
+                updateWeather(newCity);
+                
+                // إضافة المدينة إلى المفضلة إذا لم تكن موجودة
+                if (!favoriteCities.some(city => city.name === foundCity)) {
+                    favoriteCities.unshift(newCity);
+                    if (favoriteCities.length > 5) favoriteCities.pop();
+                    loadFavoriteCities();
+                }
+                
+                // إظهار رسالة نجاح
+                showAlert(`تم العثور على بيانات الطقس لـ ${foundCity}`, 'success');
+                
+                // تفريغ حقل البحث
+                searchInput.value = '';
+            } else {
+                showAlert(`لم يتم العثور على مدينة باسم "${cityName}"`, 'error');
+            }
+        }
+        
+        // الحصول على حالة طقس عشوائية
+        function getRandomCondition() {
+            const conditions = [
+                "مشمس", "غائم جزئياً", "غائم", "ممطر خفيف", "صافي",
+                "ضبابي", "رياح قوية", "عاصف"
+            ];
+            return conditions[Math.floor(Math.random() * conditions.length)];
+        }
+        
+        // الحصول على أيقونة عشوائية
+        function getRandomIcon() {
+            const icons = [
+                "fa-sun", "fa-cloud-sun", "fa-cloud", "fa-cloud-rain",
+                "fa-cloud-showers-heavy", "fa-bolt", "fa-smog"
+            ];
+            return icons[Math.floor(Math.random() * icons.length)];
+        }
+        
+        // محاكاة الحصول على الموقع الحالي
+        function simulateLocation() {
+            const cities = ["الرياض", "جدة", "الدمام", "مكة المكرمة", "المدينة المنورة"];
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            
+            // إنشاء بيانات المدينة
+            const city = {
+                id: Date.now(),
+                name: randomCity,
+                temp: Math.floor(Math.random() * 10 + 25),
+                condition: getRandomCondition(),
+                icon: getRandomIcon()
+            };
+            
+            // تحديث الطقس
+            updateWeather(city);
+            
+            // إضافة إلى المفضلة إذا لم تكن موجودة
+            if (!favoriteCities.some(c => c.name === randomCity)) {
+                favoriteCities.unshift(city);
+                if (favoriteCities.length > 5) favoriteCities.pop();
+                loadFavoriteCities();
+            }
+            
+            // إظهار رسالة
+            showAlert(`تم تحديد موقعك الحالي: ${randomCity}`, 'info');
+        }
+        
+        // إعداد تبديل الوحدات
+        function setupUnitToggle() {
+            const unitBtns = document.querySelectorAll('.unit-btn');
+            
+            unitBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشط من جميع الأزرار
+                    unitBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // إضافة النشط للزر المحدد
+                    this.classList.add('active');
+                    
+                    const unit = this.dataset.unit;
+                    convertTemperatures(unit);
+                });
+            });
+        }
+        
+        // تحويل درجات الحرارة
+        function convertTemperatures(unit) {
+            const currentTemp = document.getElementById('currentTemp');
+            const cityTemps = document.querySelectorAll('.city-temp');
+            const forecastMaxTemps = document.querySelectorAll('.temp-max');
+            const forecastMinTemps = document.querySelectorAll('.temp-min');
+            
+            // تحويل درجة الحرارة الحالية
+            let tempValue = parseInt(currentTemp.textContent);
+            if (unit === 'f') {
+                tempValue = Math.round((tempValue * 9/5) + 32);
+                currentTemp.textContent = tempValue + '°F';
+            } else {
+                tempValue = Math.round((tempValue - 32) * 5/9);
+                currentTemp.textContent = tempValue + '°C';
+            }
+            
+            // تحويل درجات حرارة المدن المفضلة
+            cityTemps.forEach(tempEl => {
+                let cityTemp = parseInt(tempEl.textContent);
+                if (unit === 'f') {
+                    cityTemp = Math.round((cityTemp * 9/5) + 32);
+                    tempEl.textContent = cityTemp + '°';
+                } else {
+                    cityTemp = Math.round((cityTemp - 32) * 5/9);
+                    tempEl.textContent = cityTemp + '°';
+                }
+            });
+            
+            // تحويل درجات حرارة التوقعات
+            forecastMaxTemps.forEach(tempEl => {
+                let maxTemp = parseInt(tempEl.textContent);
+                if (unit === 'f') {
+                    maxTemp = Math.round((maxTemp * 9/5) + 32);
+                    tempEl.textContent = maxTemp + '°';
+                } else {
+                    maxTemp = Math.round((maxTemp - 32) * 5/9);
+                    tempEl.textContent = maxTemp + '°';
+                }
+            });
+            
+            forecastMinTemps.forEach(tempEl => {
+                let minTemp = parseInt(tempEl.textContent);
+                if (unit === 'f') {
+                    minTemp = Math.round((minTemp * 9/5) + 32);
+                    tempEl.textContent = minTemp + '°';
+                } else {
+                    minTemp = Math.round((minTemp - 32) * 5/9);
+                    tempEl.textContent = minTemp + '°';
+                }
+            });
+        }
+        
+        // إظهار رسالة تنبيه
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'}"></i>
+                <div>${message}</div>
+            `;
+            
+            // إضافة الرسالة في بداية الشريط الجانبي
+            const sidebar = document.querySelector('.weather-sidebar');
+            sidebar.insertBefore(alert, sidebar.firstChild);
+            
+            // إزالة الرسالة بعد 5 ثوانٍ
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
